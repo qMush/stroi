@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0f1f3d;
+  --hard: #f26b1d;
+  --concrete: #ececE9;
+  --grid-shift: 0px;
+  --font-display: 'Unbounded Variable';
+  --font-sans: 'Inter Variable';
+}
+
+html { -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  background: #f6f6f4;
+  color: #0f1f3d;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection { background: #f26b1d; color: #fff; }
+
+/* Курсор CAD скрывает системный только на устройствах с мышью */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cad-cursor, html.has-cad-cursor * { cursor: none !important; }
+}
+
+/* Фоновая сетка-чертёж */
+.bp-grid {
+  position: fixed; inset: -80px 0 -80px 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(15,31,61,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,31,61,.07) 1px, transparent 1px),
+    linear-gradient(rgba(15,31,61,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,31,61,.035) 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+  transform: translate3d(0, var(--grid-shift), 0);
+  will-change: transform;
+}
+
+.bp-grid-dark {
+  background-image:
+    linear-gradient(rgba(159,179,212,.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(159,179,212,.12) 1px, transparent 1px),
+    linear-gradient(rgba(159,179,212,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(159,179,212,.05) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+@layer components {
+  .container-site { @apply mx-auto w-full max-w-site px-5 md:px-10; }
+  .h-display { @apply font-display font-semibold tracking-tight; }
+  .eyebrow { @apply font-mono text-[11px] uppercase tracking-[0.2em] text-concrete-500; }
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-3 rounded-none px-7 py-4 text-sm font-semibold uppercase tracking-wider transition-colors duration-300;
+  }
+  .btn-primary { @apply bg-hard text-white hover:bg-hard-600; }
+  .btn-dark { @apply bg-ink text-white hover:bg-ink-700; }
+  .btn-ghost { @apply border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-white; }
+  .dim-line { @apply relative h-px w-full bg-ink/15; }
+  .section-pad { @apply py-24 md:py-36; }
+}
+
+/* Размерные метки, как на чертеже */
+.dim {
+  position: relative;
+  font-family: ui-monospace, monospace; font-size: 10px; letter-spacing: .15em; color: #8c8c85;
+}
+
+/* Скрытие ноутбучного скроллбара в горизонтальной галерее на мобильных */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Квиз: range */
+input[type='range'].range { -webkit-appearance: none; appearance: none; width: 100%; height: 2px; background: rgba(15,31,61,.2); outline: none; }
+input[type='range'].range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; background: #f26b1d; border: 4px solid #fff; box-shadow: 0 0 0 1px #f26b1d; border-radius: 0; }
+input[type='range'].range::-moz-range-thumb { width: 18px; height: 18px; background: #f26b1d; border: 4px solid #fff; border-radius: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .bp-grid { transform: none; }
+}

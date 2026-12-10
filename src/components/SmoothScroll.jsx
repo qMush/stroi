@@ -1,19 +1,23 @@
 'use client';
 import { useEffect } from 'react';
 import Lenis from 'lenis';
-import { gsap, ScrollTrigger, bus, prefersReducedMotion, scrollToHash } from '@/lib/motion';
+import { gsap, ScrollTrigger, bus, prefersReducedMotion, isFinePointer, scrollToHash } from '@/lib/motion';
 
-// Lenis + синхронизация с GSAP + сдвиг фоновой сетки-чертежа
+// Lenis + синхронизация с GSAP + сдвиг фоновой сетки-чертежа (только мышь/трекпад;
+// на телефоне — родной скролл, это быстрее)
 export default function SmoothScroll() {
   useEffect(() => {
     const reduced = prefersReducedMotion();
-    const root = document.documentElement;
+    const grid = document.querySelector('.bp-grid');
     let lenis = null;
     let tick = null;
 
-    const setGrid = (y) => root.style.setProperty('--grid-shift', `${(-(y * 0.08) % 160).toFixed(1)}px`);
+    // Двигаем только сам слой сетки: переменная на <html> пересчитывала стили всей страницы каждый кадр
+    const setGrid = (y) => {
+      if (grid) grid.style.transform = `translate3d(0, ${(-(y * 0.08) % 160).toFixed(1)}px, 0)`;
+    };
 
-    if (!reduced) {
+    if (!reduced && isFinePointer()) {
       lenis = new Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: 0.95 });
       bus.lenis = lenis;
       if (!bus.loaded) lenis.stop();

@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { gsap, ScrollTrigger, bus, prefersReducedMotion, isDesktop, seg } from '@/lib/motion';
+import { gsap, ScrollTrigger, bus, prefersReducedMotion, isDesktop, isFinePointer, seg } from '@/lib/motion';
 import HouseArt from './HouseArt';
 import { SITE } from '@/lib/site';
 
@@ -21,11 +21,16 @@ function hasWebGL() {
   }
 }
 
-// Послойная SVG-анимация (мобильные, без WebGL, reduced-motion)
-function applySvgLayers(root, p) {
+// Прогресс, к которому дом «достраивается» на каждом этапе (для пошагового режима на телефоне)
+const PHASE_STOPS = [0, 0.19, 0.51, 0.69, 0.86, 1];
+
+// Послойная SVG-анимация (мобильные, без WebGL, reduced-motion).
+// dur > 0 — плавный переход к состоянию, иначе мгновенная установка.
+function applySvgLayers(root, p, dur = 0) {
   if (!root) return;
   const q = (l) => root.querySelector(`.hero-render [data-layer="${l}"]`);
-  const set = (el, props) => el && gsap.set(el, props);
+  const set = (el, props) =>
+    el && (dur ? gsap.to(el, { ...props, duration: dur, ease: 'power2.out', overwrite: 'auto' }) : gsap.set(el, props));
   set(q('foundation'), { scaleY: seg(p, 0.03, 0.18), opacity: seg(p, 0.03, 0.08), transformOrigin: '50% 100%', transformBox: 'fill-box' });
   set(q('walls'), { clipPath: `inset(${(1 - seg(p, 0.2, 0.5)) * 100}% 0 0 0)`, opacity: p > 0.2 ? 1 : 0 });
   set(q('roof'), { y: (1 - seg(p, 0.52, 0.68)) * -40, opacity: seg(p, 0.52, 0.62) });
@@ -84,6 +89,8 @@ export default function Hero() {
       return;
     }
     applySvgLayers(svgWrap.current, 0);
+    // На телефоне не перерисовываем SVG каждый кадр скролла — дом достраивается шагами по этапам
+    const stepped = mode === 'svg' && (!isDesktop() || !isFinePointer());
     let lastPhase = -2;
     const trigger = ScrollTrigger.create({
       trigger: section.current,
@@ -93,13 +100,14 @@ export default function Hero() {
       onUpdate: (self) => {
         const p = self.progress;
         st.progress = p;
-        if (mode === 'svg') applySvgLayers(svgWrap.current, p);
+        if (mode === 'svg' && !stepped) applySvgLayers(svgWrap.current, p);
         if (bar.current) bar.current.style.transform = `scaleX(${p})`;
         let idx = -1;
         PHASES.forEach((ph, i) => p >= ph.at && (idx = i));
         if (idx !== lastPhase) {
           lastPhase = idx;
           setPhase(idx);
+          if (stepped) applySvgLayers(svgWrap.current, PHASE_STOPS[idx + 1], 0.9);
         }
       },
     });

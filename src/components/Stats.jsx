@@ -24,7 +24,9 @@ export default function Stats() {
         tl.to(o, { v: +el.dataset.count, duration: 2, ease: 'power3.out', onUpdate: () => (el.textContent = fmt(o.v)) }, 0.2 + i * 0.12);
       });
       // бегущая «измерительная» точка вдоль линии
-      gsap.to('.st-runner', { xPercent: 100, left: '100%', duration: 6, ease: 'none', repeat: -1 });
+      // двигаем через transform (а не left), чтобы не пересчитывать раскладку каждый кадр
+      const runner = ref.current.querySelector('.st-runner');
+      gsap.fromTo(runner, { x: 0 }, { x: () => runner.parentElement.offsetWidth + runner.offsetWidth, duration: 6, ease: 'none', repeat: -1, invalidateOnRefresh: true });
     }, ref);
     return () => ctx.revert();
   }, []);

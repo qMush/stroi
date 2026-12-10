@@ -11,16 +11,16 @@ const TYPES = [
 ];
 
 const MATERIALS = [
-  { id: 'gas', t: 'Газобетон', rate: 38000 },
-  { id: 'brick', t: 'Кирпич', rate: 48000 },
-  { id: 'frame', t: 'Каркас', rate: 30000 },
-  { id: 'timber', t: 'Клееный брус', rate: 45000 },
+  { id: 'gas', t: 'Газобетон', rate: 180000 },
+  { id: 'brick', t: 'Кирпич', rate: 230000 },
+  { id: 'frame', t: 'Каркас', rate: 140000 },
+  { id: 'timber', t: 'Клееный брус', rate: 210000 },
 ];
 const LEVELS = [
-  { id: 'cosmetic', t: 'Косметический', rate: 7000 },
-  { id: 'capital', t: 'Капитальный', rate: 15000 },
-  { id: 'design', t: 'Дизайнерский', rate: 26000 },
-  { id: 'unknown', t: 'Пока не знаю', rate: 15000 },
+  { id: 'cosmetic', t: 'Косметический', rate: 35000 },
+  { id: 'capital', t: 'Капитальный', rate: 70000 },
+  { id: 'design', t: 'Дизайнерский', rate: 120000 },
+  { id: 'unknown', t: 'Пока не знаю', rate: 70000 },
 ];
 const WHEN = ['В этом месяце', 'В течение 3 месяцев', 'Через полгода', 'Пока присматриваюсь'];
 
@@ -29,7 +29,7 @@ const STEP_TITLES = ['Что планируете?', 'Какая площадь?
 function estimate(a) {
   const isRepair = a.type === 'flat' || a.type === 'house';
   const list = isRepair ? LEVELS : MATERIALS;
-  const base = list.find((m) => m.id === a.option)?.rate ?? (isRepair ? 15000 : 38000);
+  const base = list.find((m) => m.id === a.option)?.rate ?? (isRepair ? 70000 : 180000);
   let k = 1;
   if (a.type === 'box') k = 0.45;
   if (a.type === 'house') k = 1.15;
@@ -37,7 +37,7 @@ function estimate(a) {
   return { min: Math.round((total * 0.9) / 10000) * 10000, max: Math.round((total * 1.12) / 10000) * 10000 };
 }
 
-const rub = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1).replace('.', ',')} млн ₽` : `${Math.round(n / 1000)} тыс. ₽`);
+const rub = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1).replace('.', ',')} млн ₸` : `${Math.round(n / 1000)} тыс. ₸`);
 
 function formatPhone(v) {
   let d = v.replace(/\D/g, '');
@@ -258,7 +258,7 @@ export default function Quiz() {
                         {(isRepair ? LEVELS : MATERIALS).map((m) => (
                           <Option key={m.id} active={a.option === m.id} onClick={() => setA({ ...a, option: m.id })}>
                             <div className="font-display text-lg font-semibold text-ink">{m.t}</div>
-                            <div className="mt-1 font-mono text-xs text-concrete-500">от {m.rate.toLocaleString('ru-RU')} ₽/м²{a.type === 'box' ? ' ×0,45' : ''}</div>
+                            <div className="mt-1 font-mono text-xs text-concrete-500">от {m.rate.toLocaleString('ru-RU')} ₸/м²{a.type === 'box' ? ' ×0,45' : ''}</div>
                           </Option>
                         ))}
                       </div>

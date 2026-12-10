@@ -5,12 +5,12 @@ import SectionHead from './SectionHead';
 import HouseArt from './HouseArt';
 
 const PROJECTS = [
-  { type: 'modern', name: 'Линия', area: 168, floors: 2, size: '12 × 10 м', mat: 'Газобетон', price: '7,4' },
-  { type: 'barn', name: 'Барн 120', area: 124, floors: 1.5, size: '15 × 8 м', mat: 'Каркас', price: '4,6' },
-  { type: 'chalet', name: 'Шале', area: 186, floors: 2, size: '14 × 11 м', mat: 'Клееный брус', price: '8,9' },
-  { type: 'classic', name: 'Усадьба', area: 214, floors: 2, size: '16 × 12 м', mat: 'Кирпич', price: '10,8' },
-  { type: 'shed', name: 'Склон', area: 142, floors: 2, size: '13 × 9 м', mat: 'Газобетон', price: '6,2' },
-  { type: 'cube', name: 'Куб', area: 196, floors: 2, size: '12 × 12 м', mat: 'Монолит + газобетон', price: '9,5' },
+  { type: 'modern', name: 'Линия', area: 168, floors: 2, size: '12 × 10 м', mat: 'Газобетон', price: '35' },
+  { type: 'barn', name: 'Барн 120', area: 124, floors: 1.5, size: '15 × 8 м', mat: 'Каркас', price: '21,5' },
+  { type: 'chalet', name: 'Шале', area: 186, floors: 2, size: '14 × 11 м', mat: 'Клееный брус', price: '42' },
+  { type: 'classic', name: 'Усадьба', area: 214, floors: 2, size: '16 × 12 м', mat: 'Кирпич', price: '51' },
+  { type: 'shed', name: 'Склон', area: 142, floors: 2, size: '13 × 9 м', mat: 'Газобетон', price: '29' },
+  { type: 'cube', name: 'Куб', area: 196, floors: 2, size: '12 × 12 м', mat: 'Монолит + газобетон', price: '45' },
 ];
 
 function TiltCard({ p, i }) {
@@ -72,7 +72,7 @@ function TiltCard({ p, i }) {
             </div>
             <div className="text-right">
               <div className="font-mono text-[11px] uppercase tracking-widest text-concrete-500">под ключ</div>
-              <div className="h-display mt-1 text-xl text-hard">от {p.price} млн ₽</div>
+              <div className="h-display mt-1 text-xl text-hard">от {p.price} млн ₸</div>
             </div>
           </div>
           <dl className="mt-6 grid grid-cols-3 border-t border-ink/10 pt-4 font-mono text-xs text-ink">

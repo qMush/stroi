@@ -35,7 +35,7 @@ const jsonLd = [
     email: SITE.email,
     areaServed: SITE.city,
     priceRange: '₽₽',
-    address: { '@type': 'PostalAddress', streetAddress: SITE.address, addressLocality: SITE.city, addressCountry: 'RU' },
+    address: { '@type': 'PostalAddress', streetAddress: SITE.address, addressLocality: SITE.city, addressCountry: 'KZ' },
     geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lon },
     openingHours: 'Mo-Sa 09:00-19:00',
   },
